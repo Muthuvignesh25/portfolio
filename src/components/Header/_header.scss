@@ -7,6 +7,26 @@
   overflow: hidden;
 }
 
+// Soft veil only behind the text block (not the whole section), with feathered edges
+.hero-copy { position: relative; }
+.hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: -2rem -2.5rem;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--bg);
+  opacity: 0.65;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent),
+    linear-gradient(to bottom, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent),
+    linear-gradient(to bottom, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+  mask-composite: intersect;
+}
+
 .hero-glow { display: none;
   position: absolute;
   inset: 0;
