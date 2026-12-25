@@ -1,47 +1,90 @@
 import React from "react";
-import NavBar from "./NavBar/NavBar";
-import { TypeAnimation } from "react-type-animation";
-import profile from "../.././assets/images/profile2.jpg";
-import "./_header.scss";
 import { Element } from "react-scroll";
-function Header(props) {
+import { TypeAnimation } from "react-type-animation";
+import { LuArrowRight, LuDownload, LuMail, LuPhone } from "react-icons/lu";
+import { SiGithub } from "react-icons/si";
+import profileImage from "../../assets/images/latest-profile.jpg";
+import { contact, profile } from "../../data/content";
+import useReducedMotion from "../../hooks/useReducedMotion";
+import Reveal from "../ui/Reveal";
+import "./_header.scss";
+
+function Header() {
+  const reduced = useReducedMotion();
   return (
-    <div>
-      <div id="ele"></div>
-      <NavBar />
-      <Element name="home" className="header" id="home">
-        <div className="profile">
-          <div className="details">
-            <div className="name">
-              <TypeAnimation
-                sequence={["Hi,I'm Muthuvignesh", 1000]}
-                speed={10}
-                spy={true}
-                repeat={Infinity}
-                wrapper="div"
-                className="text-animation"
-              />
-            </div>
-            <div className="role">
-              <h1>
-                Proficient Software Development Engineer with hands-on
-                experience in developing, testing, and maintaining high-quality
-                software solutions, with a strong track record of collaborating
-                effectively with stakeholders. Experienced with the latest
-                cutting-edge development tools and methodologies. Able to
-                effectively self-manage during independent projects as well as
-                collaborate productively as part of a team
-              </h1>
-            </div>
-          </div>
-          <div className="picture">
-            <div>
-              <img src={profile} alt="profile" />
-            </div>
-          </div>
+    <Element name="home" className="hero" id="home">
+      <div className="hero-glow" aria-hidden="true" />
+      <div className="container hero-grid">
+        <div className="hero-copy">
+          <Reveal as="span" className="badge">
+            <span className="pulse" aria-hidden="true" /> Software Engineer
+          </Reveal>
+          <Reveal delay={80}>
+            <h1 className="hero-title" aria-label={profile.greeting}>
+              {reduced ? (
+                <span className="gradient-text">{profile.greeting}</span>
+              ) : (
+                <TypeAnimation
+                  sequence={[profile.greeting]}
+                  speed={40}
+                  cursor
+                  wrapper="span"
+                  className="gradient-text type-cursor"
+                  aria-hidden="true"
+                />
+              )}
+            </h1>
+          </Reveal>
+          <Reveal as="p" className="hero-summary" delay={160}>
+            {profile.summary}
+          </Reveal>
+          <Reveal className="hero-cta" delay={240}>
+            <a
+              className="btn btn-primary"
+              href={contact.resumeLink}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Resume <LuArrowRight aria-hidden="true" />
+            </a>
+            <a
+              className="btn btn-secondary"
+              href={contact.resumeFile}
+              download="MuthuvigneshN_Resume.pdf"
+            >
+              <LuDownload aria-hidden="true" /> Download PDF
+            </a>
+          </Reveal>
+          <Reveal className="hero-links" delay={320}>
+            <a href={`mailto:${contact.email}`} aria-label="Email">
+              <LuMail aria-hidden="true" />
+            </a>
+            <a href={`tel:${contact.phone}`} aria-label="Phone">
+              <LuPhone aria-hidden="true" />
+            </a>
+            <a
+              href={contact.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+            >
+              <SiGithub aria-hidden="true" />
+            </a>
+          </Reveal>
         </div>
-      </Element>
-    </div>
+        <Reveal className="hero-photo" delay={200}>
+          <div className="photo-frame">
+            <img
+              src={profileImage}
+              alt="Portrait of Muthuvignesh"
+              width="450"
+              height="450"
+              fetchpriority="high"
+            />
+          </div>
+        </Reveal>
+      </div>
+    </Element>
   );
 }
 

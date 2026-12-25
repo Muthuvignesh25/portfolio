@@ -1,0 +1,27 @@
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.achievement-card {
+  padding: 1.6rem;
+  &:hover { transform: translateY(-4px); }
+  h3 { margin: 0.9rem 0 0.9rem; font-size: 1.15rem; }
+  .points { font-size: 0.95rem; }
+}
+
+.achievement-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 1.3rem;
+  color: var(--accent-text);
+  background: var(--grad);
+  border-radius: 12px;
+}
+
+@media (max-width: 720px) {
+  .achievements-grid { grid-template-columns: 1fr; }
+}

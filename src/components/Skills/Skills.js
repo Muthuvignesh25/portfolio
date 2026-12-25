@@ -1,61 +1,35 @@
 import React from "react";
 import { Element } from "react-scroll";
+import { skillCategories } from "../../data/content";
+import Reveal from "../ui/Reveal";
+import SectionHeading from "../ui/SectionHeading";
 import "./_skills.scss";
-function Skills(props) {
-  const languages = ["Java", "Javascript", "MySQL"];
-  const frameworksAndLibraries = [
-    "React.js",
-    "Spring Framework",
-    "Spring Boot",
-    "Spring Jpa",
-  ];
-  const testing = ["Selenium", "Cucumber", "BDD"];
-  const otherSkills = [
-    "Data Structures and Algorithms",
-    "Problem-solving",
-    "OOPs",
-    "Agile methodology",
-    "Git",
-    "Maven",
-    "Linux",
-    "AWS",
-  ];
 
+function Skills() {
   return (
-    <Element className="skills-page">
-      <h1 className="h1">My Skills</h1>
-      <div className="skills-container">
-        <div className="skill-section">
-          <h1>Languages</h1>
-          <div className="skills">
-            {languages.map((skill, i) => {
-              return <li key={i}>{skill}</li>;
-            })}
-          </div>
-        </div>
-        <div className="skill-section">
-          <h1>Frameworks and Libraries</h1>
-          <div className="skills">
-            {frameworksAndLibraries.map((skill, i) => {
-              return <li key={i}>{skill}</li>;
-            })}
-          </div>
-        </div>
-        <div className="skill-section">
-          <h1>Testing</h1>
-          <div className="skills">
-            {testing.map((skill, i) => {
-              return <li key={i}>{skill}</li>;
-            })}
-          </div>
-        </div>
-        <div className="skill-section">
-          <h1>Other Skills</h1>
-          <div className="skills">
-            {otherSkills.map((skill, i) => {
-              return <li key={i}>{skill}</li>;
-            })}
-          </div>
+    <Element name="skills-page" className="section skills-page" id="skills-page">
+      <div className="container">
+        <SectionHeading eyebrow="Toolbox" title="My Skills" />
+        <div className="skills-grid">
+          {skillCategories.map((cat, ci) => (
+            <Reveal
+              as="section"
+              className="card skill-card"
+              delay={ci * 90}
+              key={cat.title}
+              aria-label={cat.title}
+            >
+              <h3>{cat.title}</h3>
+              <ul className="chips">
+                {cat.items.map(({ name, icon: Icon }) => (
+                  <li className="chip" key={name}>
+                    <Icon aria-hidden="true" />
+                    {name}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
         </div>
       </div>
     </Element>

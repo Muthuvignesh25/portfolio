@@ -1,27 +1,57 @@
 import React from "react";
+import { Element, Link } from "react-scroll";
+import { LuArrowUp, LuFileText, LuMail, LuPhone } from "react-icons/lu";
+import { SiGithub } from "react-icons/si";
+import { contact } from "../../data/content";
+import Reveal from "../ui/Reveal";
+import SectionHeading from "../ui/SectionHeading";
 import "./_footer.scss";
-// import Resume from '../../assets/'
-function Contact(props) {
-  const details = {
-    resumeLink:
-      "https://drive.google.com/file/d/1YUk1EDlaHudPYp_4iYpwd9DAt-FSMzLE/view?usp=drive_link",
-    phone: "Phone : 9360162026",
-    email: "Email: vigneshviki1x@gmail.com",
-  };
+
+function Contact() {
   return (
-    <div className="contact">
-      <div className="footer">
-        <div className="resume">
-          <a href={details.resumeLink} target="_blank">
-            <button>View Resume</button>
+    <Element name="contact" className="section contact" id="contact">
+      <div className="container">
+        <SectionHeading eyebrow="Get in touch" title="Contact" />
+        <Reveal className="contact-grid">
+          <a className="card contact-card" href={`tel:${contact.phone}`}>
+            <LuPhone aria-hidden="true" />
+            <span className="label">Phone</span>
+            <span className="value">{contact.phone}</span>
           </a>
-        </div>
-        <div className="info">
-          <div className="phone">{details.phone}</div>
-          <div className="mail">{details.email}</div>
-        </div>
+          <a className="card contact-card" href={`mailto:${contact.email}`}>
+            <LuMail aria-hidden="true" />
+            <span className="label">Email</span>
+            <span className="value">{contact.email}</span>
+          </a>
+          <a
+            className="card contact-card"
+            href={contact.resumeLink}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <LuFileText aria-hidden="true" />
+            <span className="label">Resume</span>
+            <span className="value">View Resume</span>
+          </a>
+          <a
+            className="card contact-card"
+            href={contact.github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <SiGithub aria-hidden="true" />
+            <span className="label">GitHub</span>
+            <span className="value">Muthuvignesh25</span>
+          </a>
+        </Reveal>
       </div>
-    </div>
+      <footer className="footer container">
+        <span>© {new Date().getFullYear()} Muthuvignesh</span>
+        <Link to="home" smooth duration={400} href="#home" className="to-top">
+          Back to top <LuArrowUp aria-hidden="true" />
+        </Link>
+      </footer>
+    </Element>
   );
 }
 
