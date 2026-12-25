@@ -1,18 +1,23 @@
 {
   "files": {
-    "main.css": "/portfolio/static/css/main.75b07ef5.css",
-    "main.js": "/portfolio/static/js/main.230eefd6.js",
+    "main.css": "/portfolio/static/css/main.97144fc3.css",
+    "main.js": "/portfolio/static/js/main.0e025c39.js",
     "static/js/453.acca0757.chunk.js": "/portfolio/static/js/453.acca0757.chunk.js",
-    "static/media/profile2.jpg": "/portfolio/static/media/profile2.5d26efcaa7c92a144d7f.jpg",
-    "static/media/image.jpg": "/portfolio/static/media/image.91ea98f1c1e826c0e932.jpg",
+    "static/media/latest-profile.jpg": "/portfolio/static/media/latest-profile.6245a4265db240cd294b.jpg",
+    "static/media/nailed-it-award-2025.png": "/portfolio/static/media/nailed-it-award-2025.720e7eea3de537b3fde6.png",
+    "static/media/spotlight-award-h1-2026.png": "/portfolio/static/media/spotlight-award-h1-2026.5e9fc41569414af2672c.png",
+    "static/media/spotlight-award-q4-2026.png": "/portfolio/static/media/spotlight-award-q4-2026.3cae48ffd8103342116a.png",
+    "static/media/MuthuvigneshN_Resume.pdf": "/portfolio/static/media/MuthuvigneshN_Resume.e0ff8de8817704c5f71d.pdf",
+    "static/media/Comcast.svg": "/portfolio/static/media/Comcast.1512e6a60731141b342fcf256cfad679.svg",
     "static/media/ADP.svg": "/portfolio/static/media/ADP.d44eea7feb759e3c94782c2300cb2181.svg",
+    "static/media/CTS.svg": "/portfolio/static/media/CTS.1bccb176320b5f14adda8c4f4f2fcd18.svg",
     "index.html": "/portfolio/index.html",
-    "main.75b07ef5.css.map": "/portfolio/static/css/main.75b07ef5.css.map",
-    "main.230eefd6.js.map": "/portfolio/static/js/main.230eefd6.js.map",
+    "main.97144fc3.css.map": "/portfolio/static/css/main.97144fc3.css.map",
+    "main.0e025c39.js.map": "/portfolio/static/js/main.0e025c39.js.map",
     "453.acca0757.chunk.js.map": "/portfolio/static/js/453.acca0757.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.75b07ef5.css",
-    "static/js/main.230eefd6.js"
+    "static/css/main.97144fc3.css",
+    "static/js/main.0e025c39.js"
   ]
 }
