@@ -8,12 +8,21 @@ import "./_nav-bar.scss";
 function NavBar({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [atBottom, setAtBottom] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+      const el = document.documentElement;
+      setAtBottom(window.innerHeight + window.scrollY >= el.scrollHeight - 8);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -39,9 +48,9 @@ function NavBar({ theme, onToggleTheme }) {
           <span className="brand-name">Muthuvignesh</span>
         </Link>
 
-        <ul id="primary-menu" className={`nav-list ${open ? "is-open" : ""}`}>
-          {navItems.map((item) => (
-            <li key={item.id}>
+        <ul id="primary-menu" className={`nav-list ${open ? "is-open" : ""} ${atBottom ? "at-bottom" : ""}`}>
+          {navItems.map((item, idx) => (
+            <li key={item.id} className={idx === navItems.length - 1 ? "is-last" : ""}>
               <Link
                 activeClass="active"
                 to={item.id}

@@ -61,6 +61,7 @@ function Certifications() {
         <SectionHeading eyebrow="Recognition" title="Certifications" />
         <Reveal
           className="carousel"
+          variant="zoom"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}

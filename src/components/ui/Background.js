@@ -40,8 +40,20 @@ function Background() {
     };
 
     const LINK = 150;
+    const FEATHER = 90;
+    const MIN_VISIBLE = 0.1;
+    // Fade the network smoothly near the hero text so it stays readable (no overlay box).
+    const fadeAt = (rect, x, y) => {
+      if (!rect) return 1;
+      const dx = Math.max(rect.left - x, 0, x - rect.right);
+      const dy = Math.max(rect.top - y, 0, y - rect.bottom);
+      const t = Math.min(1, Math.hypot(dx, dy) / FEATHER);
+      return MIN_VISIBLE + (1 - MIN_VISIBLE) * t * t * (3 - 2 * t);
+    };
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
+      const copy = document.querySelector(".hero-copy");
+      const rect = copy ? copy.getBoundingClientRect() : null;
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
         if (!reduced) {
@@ -100,10 +112,17 @@ function Background() {
     const onLeave = () => { mouse.x = mouse.y = -9999; };
     const onVis = () => (document.hidden ? cancelAnimationFrame(raf) : start());
     const onResize = () => { resize(); if (reduced) draw(); };
+    // Dim the colour glow while the hero is on screen, easing back to full strength as you scroll.
+    const onScroll = () => {
+      const t = Math.min(1, window.scrollY / (window.innerHeight * 0.7));
+      document.documentElement.style.setProperty("--glow-k", (0.4 + 0.6 * t).toFixed(3));
+    };
 
     readColors();
     resize();
     start();
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     const mo = new MutationObserver(() => { readColors(); if (reduced) draw(); });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     window.addEventListener("resize", onResize);
@@ -114,6 +133,8 @@ function Background() {
       cancelAnimationFrame(raf);
       mo.disconnect();
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", onScroll);
+      document.documentElement.style.removeProperty("--glow-k");
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVis);

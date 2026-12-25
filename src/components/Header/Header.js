@@ -72,7 +72,7 @@ function Header() {
             </a>
           </Reveal>
         </div>
-        <Reveal className="hero-photo" delay={200}>
+        <Reveal className="hero-photo" delay={200} variant="zoom">
           <div className="photo-frame">
             <img
               src={profileImage}

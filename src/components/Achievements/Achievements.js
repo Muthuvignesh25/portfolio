@@ -12,7 +12,7 @@ function Achievements() {
         <SectionHeading eyebrow="Highlights" title="Achievements" />
         <div className="achievements-grid">
           {achievements.map(({ title, icon: Icon, points }, i) => (
-            <Reveal as="article" className="card achievement-card" delay={i * 90} key={title}>
+            <Reveal as="article" className="card achievement-card" delay={i * 90} variant={i % 2 ? "right" : "left"} key={title}>
               <span className="achievement-icon">
                 <Icon aria-hidden="true" />
               </span>

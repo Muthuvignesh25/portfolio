@@ -13,7 +13,13 @@ function Experience() {
         <SectionHeading eyebrow="Career" title="Work Experience" />
         <ol className="timeline">
           {experiences.map((exp, i) => (
-            <Reveal as="li" className="timeline-item" delay={i * 120} key={exp.company}>
+            <Reveal
+              as="li"
+              className="timeline-item"
+              delay={i * 120}
+              variant={i % 2 ? "right" : "left"}
+              key={exp.company}
+            >
               <span className="timeline-dot" aria-hidden="true" />
               <article className="card timeline-card">
                 <header className="timeline-head">

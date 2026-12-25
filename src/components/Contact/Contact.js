@@ -12,7 +12,7 @@ function Contact() {
     <Element name="contact" className="section contact" id="contact">
       <div className="container">
         <SectionHeading eyebrow="Get in touch" title="Contact" />
-        <Reveal className="contact-grid">
+        <Reveal className="contact-grid" variant="blur">
           <a className="card contact-card" href={`tel:${contact.phone}`}>
             <LuPhone aria-hidden="true" />
             <span className="label">Phone</span>

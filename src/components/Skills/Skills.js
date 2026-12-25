@@ -16,6 +16,7 @@ function Skills() {
               as="section"
               className="card skill-card"
               delay={ci * 90}
+              variant={["flip", "zoom", "blur", "pop"][ci % 4]}
               key={cat.title}
               aria-label={cat.title}
             >

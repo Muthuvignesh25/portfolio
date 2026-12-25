@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 
-function Reveal({ as: Tag = "div", delay = 0, className = "", children, ...rest }) {
+function Reveal({ as: Tag = "div", delay = 0, variant = "up", className = "", children, ...rest }) {
   const ref = useRef(null);
   const [shown, setShown] = useState(false);
 
@@ -26,7 +26,7 @@ function Reveal({ as: Tag = "div", delay = 0, className = "", children, ...rest 
   return (
     <Tag
       ref={ref}
-      className={`reveal ${shown ? "is-visible" : ""} ${className}`}
+      className={`reveal reveal--${variant} ${shown ? "is-visible" : ""} ${className}`}
       style={{ "--delay": `${delay}ms` }}
       {...rest}
     >
