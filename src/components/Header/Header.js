@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Element } from "react-scroll";
 import { TypeAnimation } from "react-type-animation";
 import { LuArrowRight, LuDownload, LuMail, LuPhone } from "react-icons/lu";
@@ -11,6 +11,7 @@ import "./_header.scss";
 
 function Header() {
   const reduced = useReducedMotion();
+  const [tilted, setTilted] = useState(false);
   return (
     <Element name="home" className="hero" id="home">
       <div className="hero-glow" aria-hidden="true" />
@@ -73,7 +74,12 @@ function Header() {
           </Reveal>
         </div>
         <Reveal className="hero-photo" delay={200} variant="zoom">
-          <div className="photo-frame">
+          <div
+            className={`photo-frame ${tilted ? "is-tilted" : ""}`}
+            onPointerUp={(e) => {
+              if (e.pointerType !== "mouse") setTilted((t) => !t);
+            }}
+          >
             <img
               src={profileImage}
               alt="Portrait of Muthuvignesh"

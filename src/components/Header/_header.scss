@@ -110,7 +110,14 @@
     transform: scale(1.02);
     transition: transform 0.5s var(--ease);
   }
-  &:hover { transform: rotate(3deg); img { transform: rotate(-3deg) scale(1.08); } }
+  // Mouse devices: tilt on hover. Touch devices: tilt toggles on tap (.is-tilted),
+  // since :hover would otherwise stay stuck after a tap.
+  @media (hover: hover) {
+    &:hover { transform: rotate(3deg); img { transform: rotate(-3deg) scale(1.08); } }
+  }
+  &.is-tilted { transform: rotate(3deg); img { transform: rotate(-3deg) scale(1.08); } }
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   overflow: hidden;
 }
 
